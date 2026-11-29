@@ -14,3 +14,13 @@ O BEARING AI LAB é "todos os direitos reservados" (arquivo LICENSE), exceto com
 ## Projeto Industrial
 - [Portal](https://projetoindustrial.github.io/): início do ecossistema
 - [Sitemap](https://projetoindustrial.github.io/bancada-rolamentos/sitemap.xml)
+
+<!-- relacionados:inicio -->
+## Relacionados
+
+- [Manutenção preditiva](https://projetoindustrial.github.io/manutencao/): fontes de dados de manutenção e confiabilidade
+- [Playbooks de ativo](https://projetoindustrial.github.io/playbooks-de-ativo/): falhas típicas e diagnóstico por equipamento
+- [Fontes de dados industriais](https://projetoindustrial.github.io/fontes-industriais/): fontes abertas por tema, com licença
+
+Índice geral: [Projeto Industrial](https://projetoindustrial.github.io/)
+<!-- relacionados:fim -->
