@@ -10,8 +10,8 @@ function sync(recompute,noaudio){
 function render(){
   if(CN)CN.atualizar(S);
   try{const E=BearingCena.estadoCena(S),g=CN&&CN.lub==="graxa";$("cap5").textContent="Nível do reservatório: "+Math.round(S.oil)+"%"+(g?" (graxa: preenchimento do espaço entre as pistas)":" · esfera inferior imersa: "+E.imersaoPct+"% · película "+E.filme.rotulo.toLowerCase()+" (ilustrativa)")}catch(x){}
-  const bad=D.cond&&D.cond!=="normal";
-  $("dx").textContent=D.abstain?"Abstenção":(B.LABELS[D.cond]||D.cond||"—");$("dx").style.color=D.abstain?css("--warn"):bad?css("--bad"):css("--ok");
+  const bad=D.cond&&D.cond!=="normal"&&D.cond!=="indeterminado";
+  $("dx").textContent=D.abstain?"Abstenção":(B.LABELS[D.cond]||D.cond||"—");$("dx").style.color=(D.abstain||D.cond==="indeterminado")?css("--warn"):bad?css("--bad"):css("--ok");
   $("ev").textContent=D.abstain?D.abstain:D.evidence.join("; ");$("src").textContent=D.source?"Fonte: "+D.source:"";
   const a=$("act");a.disabled=!D.action||S.emergency;a.textContent=D.action?"Solicitar ação: "+D.action:(bad?"Sem ação automática: parar e inspecionar":"Sem ação necessária");
   $("mode").value=ctl.mode;$("cst").innerHTML=S.emergency?"<b style='color:var(--bad)'>EMERGÊNCIA ativa: comandos bloqueados até o Reset.</b>":ctl.halted?"<b style='color:var(--warn)'>Automação interrompida: "+ctl.haltReason+". Troque de modo para reiniciar.</b>":ctl.mode==="diagnostico"?"Nenhuma ação é executada neste modo.":ctl.mode==="assistido"?"Ações propostas ficam na fila até você aprovar.":"O piloto executa 1 ação por ciclo, só do catálogo de 5 ações.";
