@@ -12,7 +12,7 @@
     "redutor-engrenagens": { kind: "engrenagem", z: 23, lines: [["GMF", 23], ["2xGMF", 46]], rpmMax: 4500, lim: { rpm: 3000, load: 80 }, status: "didático (assinaturas simplificadas)",
       faults: [["dente_quebrado", "Dente quebrado"], ["desgaste_dentes", "Desgaste de dentes"]], faultLine: { dente_quebrado: "GMF", desgaste_dentes: "2xGMF" } }
   };
-  const LABELS = { normal: "Normal", pista_externa: "Pista externa", pista_interna: "Pista interna", esfera: "Esfera", gaiola: "Gaiola", lubrificacao_insuficiente: "Lubrificação insuficiente", excesso_lubrificante: "Excesso de lubrificante", lubrificante_inadequado: "Lubrificante inadequado", sobrerrotacao: "Sobrerrotação", sobrecarga: "Sobrecarga", desbalanceamento: "Desbalanceamento", desalinhamento: "Desalinhamento", folga: "Folga mecânica", cavitacao: "Cavitação", dente_quebrado: "Dente quebrado", desgaste_dentes: "Desgaste de dentes" };
+  const LABELS = { normal: "Normal", indeterminado: "Indeterminado", pista_externa: "Pista externa", pista_interna: "Pista interna", esfera: "Esfera", gaiola: "Gaiola", lubrificacao_insuficiente: "Lubrificação insuficiente", excesso_lubrificante: "Excesso de lubrificante", lubrificante_inadequado: "Lubrificante inadequado", sobrerrotacao: "Sobrerrotação", sobrecarga: "Sobrecarga", desbalanceamento: "Desbalanceamento", desalinhamento: "Desalinhamento", folga: "Folga mecânica", cavitacao: "Cavitação", dente_quebrado: "Dente quebrado", desgaste_dentes: "Desgaste de dentes" };
   const faultsOf = (s) => { const p = PROFILES[s.profile]; return p.faults ? p.faults.map((f) => f[0]) : Object.keys(FAULT_FREQ); };
   const FAULT_FREQ = { pista_externa: "BPFO", pista_interna: "BPFI", esfera: "2xBSF", gaiola: "FTF" };
   const PLAYBOOK = {
@@ -168,7 +168,8 @@
     if (s.lub === "inadequado") return rule("lubrificante_inadequado", "lubrificante fora da especificação");
     if (s.oil < OIL_BAND[0]) return rule("lubrificacao_insuficiente", "nível abaixo da faixa 50–90%");
     if (s.oil > OIL_BAND[1]) return rule("excesso_lubrificante", "nível acima da faixa 50–90%");
-    out.cond = "normal"; if (s.rpm < 1500 && !P.kind) out.evidence = ["rpm baixo: falha de gaiola (FTF < ~10 Hz) não é resolvível nesta janela de 1,3 s"]; return out;
+    if (!P.kind && f.FTF < 10) { out.cond = "indeterminado"; out.evidence = ["rpm baixo: FTF = " + f.FTF.toFixed(1) + " Hz (< ~10 Hz) não é resolvível na janela de 1,3 s; falha de gaiola não pode ser descartada (não é \"Normal\")"]; return out; }
+    out.cond = "normal"; return out;
   }
   /* ---- controlador virtual (porte de control.py): modos, validacao, fila de aprovacao, automacao ---- */
   const ALLOWED = ["reduce_rpm", "reduce_load", "add_oil", "drain_oil", "set_lubricant"], OIL_STEP = 20;
@@ -228,7 +229,7 @@
       if (c.mode === "assistido") { if (D.action && !Object.keys(c.pending).length && c.muted !== D.cond) c.request(buildAction(s, D.action)); return false; }
       if (c.halted) return false;
       if (D.abstain) { c.halt("abstenção do diagnóstico: " + D.abstain); return false; }
-      if (D.cond && D.cond !== "normal" && !D.action) { c.halt("defeito mecânico sem ação autorizada: inspeção humana"); return false; }
+      if (D.cond && D.cond !== "normal" && D.cond !== "indeterminado" && !D.action) { c.halt("defeito mecânico sem ação autorizada: inspeção humana"); return false; }
       if (!D.action) return false;
       if (c.attempts >= LIM(s).maxAttempts) { c.halt("tentativas esgotadas"); return false; }
       c.attempts++; const r = c.request(buildAction(s, D.action), "piloto");

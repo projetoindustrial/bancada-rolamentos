@@ -58,7 +58,7 @@
     o = o || {}; const F = faixa(id, o.leve), s = F.s, c = B.Controller(s); c.setMode(modo === "C" ? "automatico" : "assistido"); const at = o.atrasos || [];
     let acoes = 0, espera = 0, k = 0; F.aguardando = null;
     for (let ciclo = 0; ciclo < 10; ciclo++) {
-      F.adv(CICLO_S); const D = diag(s); if (D.cond === "normal") break; F.ev("diag", "assistente diagnostica: " + D.cond);
+      F.adv(CICLO_S); const D = diag(s); if (D.cond === "normal" || D.cond === "indeterminado") break; F.ev("diag", "assistente diagnostica: " + D.cond);
       if (modo === "C") { const ch = c.tick(D); if (!ch) { F.ev("parou", "automação interrompida: " + (c.haltReason || "sem ação")); break; } acoes++; F.foto(); F.ev("acao", "executa " + D.action); F.adv(ACAO_S); continue; }
       c.tick(D); const id2 = Object.keys(c.pending)[0]; if (!id2) { F.ev("parou", "ação negada pelo controlador"); break; }
       F.ev("proposta", "propõe " + D.action + ", aguardando aprovação");
