@@ -16,6 +16,7 @@ on("mode","change",e=>{ctl.setMode(e.target.value);sync(false)});
 on("pend","click",e=>{const t=e.target;if(t.dataset.ap)ctl.approve(t.dataset.ap);else if(t.dataset.rj)ctl.reject(t.dataset.rj);else return;sync(true)});
 for(const[id,c]of[["rpm","set_rpm"],["load","set_load"],["sev","set_severity"]])on(id,"input",e=>cmd(c,e.target.value));
 on("oil","input",e=>{S.oil=+e.target.value;sync(true)});
+on("envb","change",e=>{S.envBand=e.target.value;sync(true)});
 on("lub","change",e=>cmd("set_lubricant",e.target.value,1));
 on("fault","change",e=>cmd("set_fault",e.target.value,1));
 on("act","click",()=>{const r=ctl.request(B.buildAction(S,D.action),"assistente");sync(!!r.changed)});

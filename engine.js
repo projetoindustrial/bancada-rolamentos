@@ -20,7 +20,7 @@
     lubrificante_inadequado: ["PLAYBOOK-DIDATICO-LUB-03", "set_lubricant"], sobrerrotacao: ["PLAYBOOK-DIDATICO-RPM-01", "reduce_rpm"],
     sobrecarga: ["PLAYBOOK-DIDATICO-CARGA-01", "reduce_load"]
   };
-  const newState = (profile) => ({ profile: profile || "6205-2RS", rpm: 1800, load: 40, oil: 80, lub: "adequado", fault: "normal", sev: 0, temp: 43, t: 0, emergency: false });
+  const newState = (profile) => ({ profile: profile || "6205-2RS", rpm: 1800, load: 40, oil: 80, lub: "adequado", fault: "normal", sev: 0, temp: 43, t: 0, emergency: false, envBand: "fixa" });
 
   function freqs(rpm, p) {
     if (p.kind) { const fr0 = rpm / 60, o = { "1x": fr0 }; for (const [k, m] of p.lines) o[k] = m * fr0; return o; }
@@ -112,10 +112,20 @@
     for (let i = 0; i < x.length; i++) { const v = b0 * x[i] + b1 * x1 + b0 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v; }
     return y;
   }
-  /* espectro (0..fmax Hz) com janela Hann; env=true: passa-banda 2500-6000 Hz + retificacao */
-  function spectrum(x, env, fmax) {
+  /* passa-banda de 4a ordem (2 biquads hp + 2 lp) em [lo, hi] Hz */
+  function bandpass(x, lo, hi) { return biquad(biquad(biquad(biquad(x, "hp", lo), "hp", lo), "lp", hi), "lp", hi); }
+  const ENV_BAND = [2500, 6000], ENV_CAND = [[1000, 3000], [2000, 4500], [2500, 6000], [4000, 8000], [6000, 11000]];
+  const kurt = (y) => { let m = 0; for (let i = 0; i < y.length; i++) m += y[i]; m /= y.length; let v = 0, q = 0; for (let i = 0; i < y.length; i++) { const d = y[i] - m; v += d * d; q += d * d * d * d; } v /= y.length; return v > 0 ? (q / y.length) / (v * v) : 0; };
+  /* seleção automática da banda de envelope (kurtograma simplificado): maior curtose do sinal filtrado; só abandona a banda padrão se ganhar mais de 20% */
+  function bestEnvBand(x) {
+    const k0 = kurt(bandpass(x, ENV_BAND[0], ENV_BAND[1])); let best = ENV_BAND, kb = k0;
+    for (const b of ENV_CAND) { const k = kurt(bandpass(x, b[0], b[1])); if (k > kb * 1.2) { best = b; kb = k; } }
+    return { band: best, kurt: kb, kurtPadrao: k0 };
+  }
+  /* espectro (0..fmax Hz) com janela Hann; env=true: passa-banda (padrão 2500-6000 Hz; band = [lo,hi] ou "auto") + retificacao */
+  function spectrum(x, env, fmax, band) {
     let y = x;
-    if (env) { y = biquad(biquad(biquad(biquad(x, "hp", 2500), "hp", 2500), "lp", 6000), "lp", 6000).map(Math.abs); }
+    if (env) { const b = band === "auto" ? bestEnvBand(x).band : (Array.isArray(band) ? band : ENV_BAND); y = bandpass(x, b[0], b[1]).map(Math.abs); }
     let m = 0; for (let i = 0; i < N; i++) m += y[i]; m /= N;
     const re = new Float64Array(N), im = new Float64Array(N); let sw = 0;
     for (let i = 0; i < N; i++) { const w = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1)); re[i] = (y[i] - m) * w; sw += w; }
@@ -239,6 +249,6 @@
     return c;
   }
   const degrade = (s, dt, rate) => { if (s.fault === "normal" || s.sev <= 0 || s.sev >= 1 || s.emergency) return false; s.sev = Math.min(1, s.sev + dt * rate); return true; };
-  const API = { LABELS, lubDev, faultsOf, degrade, PROFILES, FAULT_FREQ, newState, freqs, steadyTemp, stepThermal, command, synth, spectrum, diagnose, Controller, buildAction, FS, N };
+  const API = { LABELS, lubDev, faultsOf, degrade, PROFILES, FAULT_FREQ, newState, freqs, steadyTemp, stepThermal, command, synth, spectrum, bestEnvBand, ENV_BAND, diagnose, Controller, buildAction, FS, N };
   if (typeof module !== "undefined") module.exports = API; else root.Bearing = API;
 })(typeof self !== "undefined" ? self : globalThis);

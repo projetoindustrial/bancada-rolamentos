@@ -42,6 +42,7 @@
 <div class="card sim"><h2>Operação</h2>
 <label>RPM <b id="vr"></b></label><input type="range" id="rpm" aria-label="RPM" min="0" step="50">
 <label>Carga (%) <b id="vl"></b></label><input type="range" id="load" aria-label="Carga (%)" min="0" max="100">
+<label for="envb">Banda do envelope</label><select id="envb" aria-label="Banda do envelope"><option value="fixa">Fixa (2,5 a 6 kHz)</option><option value="auto">Automática (curtose)</option></select>
 <label>Nível de óleo (%) <b id="vo"></b></label><input type="range" id="oil" aria-label="Nível de óleo (%)" min="0" max="100">
 <div class="g" style="margin-top:8px"><select id="lub" aria-label="Lubrificante"><option value="adequado">Óleo adequado</option><option value="inadequado">Óleo inadequado</option></select>
 <select id="fault" aria-label="Tipo de falha"><option value="normal">Sem falha</option><option value="pista_externa">Pista externa</option><option value="pista_interna">Pista interna</option><option value="esfera">Esfera</option><option value="gaiola">Gaiola</option></select></div>

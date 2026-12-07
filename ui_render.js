@@ -5,7 +5,7 @@ function sync(recompute,noaudio){
   const p=B.PROFILES[S.profile];if(lastProf!==S.profile){lastProf=S.profile;buildFaults();buildScn();buildRange()}$("prof").value=S.profile;$("pst").textContent="Perfil "+p.status;
   $("rpm").max=p.rpmMax;$("rpm").value=S.rpm;$("load").value=S.load;$("oil").value=S.oil;$("lub").value=S.lub;$("fault").value=S.fault;$("sev").value=S.sev;
   $("vr").textContent=Math.round(S.rpm);$("vl").textContent=S.load;$("vo").textContent=S.oil;$("vs").textContent=(+S.sev).toFixed(2);
-  if(recompute){x=B.synth(S,1);env=B.spectrum(x,!p.kind,p.kind?6000:600);D=B.diagnose(S,env);if(SRC&&!noaudio)audioLoad();SG=null}
+  if(recompute){const eb=document.getElementById("envb");if(eb)eb.value=S.envBand||"fixa";x=B.synth(S,1);env=B.spectrum(x,!p.kind,p.kind?6000:600,S.envBand);D=B.diagnose(S,env);if(SRC&&!noaudio)audioLoad();SG=null}
   render()}
 function render(){
   if(CN)CN.atualizar(S);
