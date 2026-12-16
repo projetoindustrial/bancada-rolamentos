@@ -1,7 +1,7 @@
 /* Compartilhar cenário (Sprint 3, 4.4.2): monta e valida o link. Só parâmetros, nenhum dado pessoal. */
 (function (root) {
   "use strict";
-  const IDEAL = { maquina: "6205-2RS", rpm: 1200, carga: 50, oleo: 70, sev: 0, idade: "novo", daltonico: 0, falha: "normal", oleotipo: "adequado", degr: "desligada" };
+  const IDEAL = { maquina: "6205-2RS", rpm: 1800, carga: 50, oleo: 70, sev: 0, idade: "novo", daltonico: 0, falha: "normal", oleotipo: "adequado", degr: "desligada" };
   const IDADES = ["novo", "usado", "envelhecido"], DEGR = ["desligada", "lenta", "rapida"], CHAVES = Object.keys(IDEAL);
   const num = v => (v !== null && v !== "" && Number.isFinite(+v)) ? +v : NaN;
   const faltas = (B, m) => { const p = B.PROFILES[m]; return (p && p.faults ? p.faults.map(f => f[0]) : ["pista_externa", "pista_interna", "esfera", "gaiola"]); };
