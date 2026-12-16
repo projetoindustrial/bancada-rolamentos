@@ -12,13 +12,15 @@ ln(x=>x.sev,"#f79009");ln(x=>Math.min(1,Math.max(0,(x.temp-20)/100)),"#f04438");
 const ru=Ls.ruptura();if(ru){g.strokeStyle=css("--tx");g.setLineDash([4,3]);g.beginPath();g.moveTo(X(ru.t),4);g.lineTo(X(ru.t),h-16);g.stroke();g.setLineDash([]);g.fillStyle=css("--tx");g.fillText("ruptura",Math.min(X(ru.t)+3,w-44),12)}
 const i=sel<0?n-1:sel,x=a[i];g.strokeStyle=css("--ac");g.beginPath();g.moveTo(X(x.t),4);g.lineTo(X(x.t),h-16);g.stroke();
 e("tl_t").textContent=mm(x.t-t0)+" / "+mm(sp)+" min · severidade "+x.sev.toFixed(2)+" · índice de saúde "+LN.saude(x).toFixed(2)+" · "+x.temp.toFixed(1)+" °C · película "+x.um.toFixed(1)+" µm"+(pausado?" · PAUSADO":"")+(ru?" · ruptura em "+mm(ru.t-t0):"")}
-function aplicar(i){const a=Ls.a[i];if(!a)return;Object.assign(S,{t:a.t,sev:a.sev,temp:a.temp,oil:a.oil,rpm:a.rpm,load:a.load,fault:a.fault});sync(true);rend()}
+function aplicar(i){const a=Ls.a[i];if(!a)return;Object.assign(S,{t:a.t,sev:a.sev,temp:a.temp,oil:a.oil,rpm:a.rpm,load:a.load,lub:a.lub,fault:a.fault});sync(true);rend()}
 setInterval(()=>{if(pausado||(S.emergency&&S.temp<=26))return;if(Ls.push(S,F))rend()},1000);
 e("tl_p").onclick=()=>{pausado=true;rend()};
 e("tl_pl").onclick=()=>{if(sel>=0){Ls.cortar(sel);sel=-1}pausado=false;rend()};
 e("tl_v").onclick=()=>{if(!Ls.a.length)return;pausado=true;sel=Math.max(0,(sel<0?Ls.a.length-1:sel)-1);aplicar(sel)};
 e("tl_r").oninput=ev=>{if(!Ls.a.length)return;pausado=true;sel=+ev.target.value;aplicar(sel)};
 Ls.push(S,F);rend();addEventListener("resize",rend);
+/* grava na hora a mudança de controles, mesmo pausado; mexer num instante passado continua dali */
+const _rl=render;render=function(){_rl();if(sel>=0){const a=Ls.a[sel];if(!a||["sev","temp","oil","rpm","load","lub","fault"].every(k=>a[k]===S[k]))return;Ls.cortar(sel);sel=-1}if(Ls.push(S,F))rend()};
 /* --- relatório PDF --- */
 function img(id){const c=e(id);if(!c||!c.width||!c.clientWidth)return null;const o=document.createElement("canvas");o.width=c.width;o.height=c.height;const g=o.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,o.width,o.height);g.drawImage(c,0,0);const h=c.closest(".card")&&c.closest(".card").querySelector("h2");return{w:o.width,h:o.height,d:o.toDataURL("image/png"),titulo:h?h.textContent.replace(/\s+/g," ").trim():id}}
 e("rp_go").onclick=()=>{try{const C=BearingComparar,a=C.lado(C.instantaneo(S),B,F),i=C.lado(C.ideal(S),B,F),f=F.filme(S.oil,S.rpm,S.sev);AU.sincronizar(ctl.log);const ru=Ls.ruptura();
