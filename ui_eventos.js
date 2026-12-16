@@ -35,3 +35,6 @@ sync(true);
 iniciaCena();
 corridaIni();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* Home/End não alteram os sliders de estado: quem aperta para rolar a página zerava a bancada */
+["rpm","load","oil","sev"].forEach(i=>document.getElementById(i).addEventListener("keydown",ev=>{if(ev.key==="Home"||ev.key==="End")ev.preventDefault()}));

@@ -4,7 +4,9 @@
 (function(){const Sg=BearingSinal,e=i=>document.getElementById(i);let D0=null,ult="",key="";
 const inflar=async u=>{const ds=new DecompressionStream("deflate"),w=ds.writable.getWriter();w.write(u);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer())};
 const msg=t=>{e("sr_i").textContent=t};
-async function carrega(f){try{D0=null;e("sr_c").style.display="none";const ext=(f.name.split(".").pop()||"").toLowerCase();let vars={},fs=null,rpm=null,nota="";
+/* apaga o resultado anterior, para um erro ou arquivo novo nunca exibir dados do arquivo antigo */
+function limpa(){D0=null;ult="";const c=e("sr_cv");c.getContext("2d").clearRect(0,0,c.width,c.height);["sr_lg","sr_t","sr_x"].forEach(i=>e(i).textContent="");e("sr_c").textContent="";e("sr_c").style.display="none"}
+async function carrega(f){try{limpa();const ext=(f.name.split(".").pop()||"").toLowerCase();let vars={},fs=null,rpm=null,nota="";
 if(ext==="wav"){const w=Sg.lerWav(await f.arrayBuffer());vars={"canal 1":w.x};fs=w.fs;nota=w.nota}
 else if(ext==="mat"){const m=await Sg.lerMat(await f.arrayBuffer(),inflar);for(const k in m.vars){const v=m.vars[k];if(v.length>=2048)vars[k]=v;else if(/rpm/i.test(k)&&v.length)rpm=Math.round(v[0])}}
 else if(ext==="csv"||ext==="txt"){const c=Sg.lerCsv(await f.text());c.colunas.forEach((x,i)=>{if(x.length>=2048)vars[c.nomes[i]]=x});fs=c.fs}
@@ -14,7 +16,7 @@ D0={vars,nome:f.name};const sel=e("sr_c");sel.textContent="";nomes.forEach(n=>se
 if(nomes.length>1){const pref=nomes.find(n=>/DE_time/i.test(n));if(pref)sel.value=pref}
 e("sr_fs").value=fs||"";e("sr_rpm").value=rpm||Math.round(S.rpm);
 msg(f.name+": "+nomes.length+" sinal(is), "+vars[sel.value].length+" amostras"+(fs?", "+fs+" Hz":"")+(rpm?", rpm do arquivo "+rpm:"")+(nota?" ("+nota+")":"")+(fs?"":". Informe a taxa de amostragem.")+(rpm?"":" Rotação preenchida com a da bancada ("+Math.round(S.rpm)+" rpm): corrija se o arquivo for de outra rotação."));
-if(fs)analisa()}catch(x){D0=null;msg("Não foi possível ler: "+x.message)}}
+if(fs)analisa()}catch(x){limpa();msg("Não foi possível ler: "+x.message)}}
 e("sr_f").onchange=ev=>{if(ev.target.files[0])carrega(ev.target.files[0])};
 function marcas(rpm){return B.freqs(rpm,B.PROFILES[S.profile])}
 function analisa(){if(!D0)return msg("Escolha um arquivo primeiro.");const x=D0.vars[e("sr_c").value],fs=+e("sr_fs").value,rpm=+e("sr_rpm").value,modo=e("sr_m").value;
