@@ -26,9 +26,9 @@ e("aj_l").onclick=async()=>{const u=urlAtual();e("aj_u").value=u;let ok=false;tr
 const b=e("aj_l");b.textContent=ok?"Link copiado":"Selecione e copie o link abaixo";setTimeout(()=>{b.textContent="Copiar link do cenário"},2000)};
 /* ---- tutorial (primeira visita, 3 passos) ---- */
 const PASSOS=[{alvo:()=>e("oil").closest(".card")||e("oil"),txt:"Passo 1 de 3: mova o controle de Nível de óleo. Veja o que muda."},{alvo:()=>e("kc"),txt:"Passo 2 de 3: veja a película e o óleo na bancada. Com pouco óleo a película fica falhada."},{alvo:()=>e("dx").closest(".card"),txt:"Passo 3 de 3: veja o diagnóstico. Ele explica o que o simulador concluiu e de onde vem a regra."}];
-let ti=-1;function mostra(i){document.querySelectorAll(".tut-hl").forEach(x=>x.classList.remove("tut-hl"));if(i>=PASSOS.length){ti=-1;e("tut").style.display="none";lsS("bal_tut","1");return}ti=i;const P=PASSOS[i],al=P.alvo();if(al){al.classList.add("tut-hl");al.scrollIntoView({block:"center",behavior:"smooth"})}e("tut_x").textContent=P.txt;document.querySelectorAll("#tut .dots span").forEach((d,k)=>d.classList.toggle("on",k===i));e("tut_n").textContent=i===PASSOS.length-1?"Concluir":"Próximo";e("tut").style.display="block"}
+let ti=-1;function mostra(i,rola){document.querySelectorAll(".tut-hl").forEach(x=>x.classList.remove("tut-hl"));if(i>=PASSOS.length){ti=-1;e("tut").style.display="none";lsS("bal_tut","1");return}ti=i;const P=PASSOS[i],al=P.alvo();if(al){al.classList.add("tut-hl");if(rola!==false)al.scrollIntoView({block:"center",behavior:"smooth"})}e("tut_x").textContent=P.txt;document.querySelectorAll("#tut .dots span").forEach((d,k)=>d.classList.toggle("on",k===i));e("tut_n").textContent=i===PASSOS.length-1?"Concluir":"Próximo";e("tut").style.display="block"}
 e("tut_n").onclick=()=>mostra(ti+1);e("tut_p").onclick=()=>mostra(PASSOS.length);e("aj_t").onclick=()=>{try{document.getElementById("view").value="sim";document.getElementById("view").dispatchEvent(new Event("change"))}catch(x){}mostra(0)};
 e("oil").addEventListener("input",()=>{if(ti===0)setTimeout(()=>mostra(1),400)});
-if(!lsG("bal_tut")&&L.modo==="nenhum"&&!document.body.classList.contains("apres"))setTimeout(()=>mostra(0),600);
+if(!lsG("bal_tut")&&L.modo==="nenhum"&&!document.body.classList.contains("apres"))setTimeout(()=>mostra(0,false),600);
 sincId();render();
 })();

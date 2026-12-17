@@ -64,7 +64,7 @@
       F.ev("proposta", "propõe " + D.action + ", aguardando aprovação");
       const d = at[k] !== undefined ? at[k] : (o.manual ? null : APROV_S);
       if (d === null) { F.aguardando = { t: s.t, acao: D.action, id: id2, estado: { rpm: s.rpm, load: s.load, oil: s.oil, lub: s.lub, temp: s.temp, t: s.t, profile: s.profile, fault: s.fault, sev: s.sev, emergency: false } }; break; }
-      k++; F.adv(d); espera += d; const r = c.approve(id2); F.foto(); F.ev("aprovada", "aprovada após " + Math.round(d) + " s"); if (!r.ok) { F.ev("parou", "aprovação falhou"); break; } acoes++; F.adv(ACAO_S);
+      k++; F.adv(d); espera += d; const r = c.approve(id2); F.foto(); F.ev("aprovada", "aprovação " + k + " após " + Math.round(d) + " s"); if (!r.ok) { F.ev("parou", "aprovação falhou"); break; } acoes++; F.adv(ACAO_S);
     }
     return Object.assign(fechar(F), { modo, acoes, nocivas: 0, distracoes: 0, esperaAprovS: espera, controlador: c });
   }

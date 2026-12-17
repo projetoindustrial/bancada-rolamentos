@@ -19,3 +19,7 @@ body.dalt{--ok:#0072b2;--warn:#8a5a00;--bad:#b34700}@media(prefers-color-scheme:
 #fi_c{display:none;width:34px;height:18px;border:1px solid currentColor;border-radius:4px;vertical-align:middle;margin-right:6px}body.dalt #fi_c{display:inline-block}body.dalt #fi_b{background-color:transparent!important}
 .tut-hl{outline:3px solid var(--ac);outline-offset:3px;border-radius:12px}#tut{display:none;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:70;background:var(--card);border:2px solid var(--ac);border-radius:12px;padding:12px;max-width:560px;margin:auto}#tut .dots span{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ln);margin-right:6px}#tut .dots span.on{background:var(--ac)}
 #lk_av{display:none;margin:6px 0;padding:8px;border:1px solid var(--warn);border-radius:8px;color:var(--warn)}
+/* telas muito estreitas (zoom de 200% no celular): sem rolagem lateral */
+.hd,.hd>span{flex-wrap:wrap;gap:6px}code{overflow-wrap:anywhere}
+@media(max-width:260px){.g,.apg{grid-template-columns:1fr!important}}
+#qrurl{overflow-wrap:anywhere;word-break:break-all}.card{min-width:0}
