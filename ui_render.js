@@ -4,7 +4,7 @@
 function sync(recompute,noaudio){
   const p=B.PROFILES[S.profile];if(lastProf!==S.profile){lastProf=S.profile;buildFaults();buildScn();buildRange()}$("prof").value=S.profile;$("pst").textContent="Perfil "+p.status;
   $("rpm").max=p.rpmMax;$("rpm").value=S.rpm;$("load").value=S.load;$("oil").value=S.oil;$("lub").value=S.lub;$("fault").value=S.fault;$("sev").value=S.sev;
-  $("vr").textContent=Math.round(S.rpm);$("vl").textContent=S.load;$("vo").textContent=S.oil;$("vs").textContent=(+S.sev).toFixed(2);
+  $("vr").textContent=Math.round(S.rpm);dominio();$("vl").textContent=S.load;$("vo").textContent=S.oil;$("vs").textContent=(+S.sev).toFixed(2);
   if(recompute){const eb=document.getElementById("envb");if(eb)eb.value=S.envBand||"fixa";x=B.synth(S,1);env=B.spectrum(x,!p.kind,p.kind?6000:600,S.envBand);D=B.diagnose(S,env);if(SRC&&!noaudio)audioLoad();SG=null}
   render()}
 function render(){
@@ -20,3 +20,6 @@ function render(){
   $("tp").innerHTML=`Atual <b>${S.temp.toFixed(1)} °C</b> → estacionária ${st.toFixed(1)} °C <span class="mut">(tempo simulado ${(S.t/60).toFixed(0)} min)</span>`;
   $("fq").innerHTML=Object.entries(f).map(([k,v])=>`<tr><td>${k}</td><td>${v.toFixed(1)} Hz</td></tr>`).join("");
   draw()}
+
+/* limite da máquina e domínio do diagnóstico, junto do slider de RPM */
+function dominio(){const P=Bearing.PROFILES[S.profile],f=Bearing.freqs(1800,P);let t="Nesta máquina, acima de "+P.lim.rpm+" rpm é sobrerrotação. O diagnóstico cobre de 600 a 3600 rpm";if(!P.kind&&f.FTF>0){const m=Math.ceil(18000/f.FTF/50)*50;if(m>600)t+="; abaixo de cerca de "+m+" rpm ele fica “Indeterminado”"}const d=$("rpm_dom");if(d.textContent!==t+".")d.textContent=t+"."}
