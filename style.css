@@ -24,3 +24,5 @@ body.dalt{--ok:#0072b2;--warn:#8a5a00;--bad:#b34700}@media(prefers-color-scheme:
 @media(max-width:260px){.g,.apg{grid-template-columns:1fr!important}}
 #qrurl{overflow-wrap:anywhere;word-break:break-all}.card{min-width:0}
 .pular{position:absolute;left:-9999px}.pular:focus{position:static;display:block;padding:10px;text-align:center}main{padding-bottom:72px}
+
+@media (prefers-color-scheme:dark){p>a{color:#8ab4f8}}
