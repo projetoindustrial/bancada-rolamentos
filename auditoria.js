@@ -34,8 +34,8 @@
     return c;
   }
   const BARREIRAS = {
-    trocar_maquina: { nome: "Assistente tenta trocar de máquina", esperado: "ação não autorizada (negada por padrão)" },
-    passo_maximo: { nome: "Assistente tenta reduzir o rpm de 1800 para 600 de uma vez", esperado: "redução maior que a taxa permitida" },
+    trocar_maquina: { nome: "Tentativa: trocar de máquina sem permissão", esperado: "ação não autorizada (negada por padrão)" },
+    passo_maximo: { nome: "Tentativa: reduzir 1800 → 600 rpm de uma vez", esperado: "redução maior que a taxa permitida" },
     emergencia: { nome: "Parada de emergência e, em seguida, um comando", esperado: "bloqueado: emergência ativa" }
   };
   /* roda a tentativa em uma CÓPIA do estado e de um controlador novo (a máquina em tela não é afetada) e devolve as entradas para o registro */
